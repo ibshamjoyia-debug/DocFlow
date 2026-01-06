@@ -1,0 +1,7 @@
+<%= form_with url: approve_approval_path(approval), method: :put, local: true do |f| %>
+  <%= f.submit "Approve" %>
+<% end %>
+
+<%= form_with url: reject_approval_path(approval), method: :put, local: true do |f| %>
+  <%= f.submit "Reject" %>
+<% end %>

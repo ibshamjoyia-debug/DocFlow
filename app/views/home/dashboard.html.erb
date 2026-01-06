@@ -1,0 +1,11 @@
+<h1>Dashboard</h1>
+
+<p>
+  You are logged in as <strong><%= current_user.email %></strong>
+</p>
+
+<p>
+  User type: <strong><%= current_user.type %></strong>
+</p>
+
+<%= button_to "Logout", destroy_user_session_path, method: :delete %>

@@ -1,0 +1,28 @@
+<div class="min-h-screen flex flex-col items-center bg-gray-50 pt-10 px-6">
+
+  <div class="w-full max-w-2xl mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">
+      Assign Reviewers for <%= @document.title %>
+    </h1>
+  </div>
+
+  <div class="w-full max-w-2xl bg-white rounded-lg shadow-lg border border-gray-300 p-6">
+    <%= form_with url: update_reviewers_admin_document_path(@document), method: :patch do %>
+
+      <div class="grid grid-cols-1 gap-4 mb-4">
+        <% @reviewers.each do |reviewer| %>
+          <label class="flex items-center space-x-3">
+            <%= check_box_tag "reviewer_ids[]", reviewer.id, @document.approvals.exists?(user_id: reviewer.id),
+                  class: "h-5 w-5 text-indigo-600 border-gray-300 rounded focus:ring-indigo-500" %>
+            <span class="text-gray-900 font-medium"><%= reviewer.name || reviewer.email %></span>
+          </label>
+        <% end %>
+      </div>
+
+      <%= submit_tag "Assign Reviewers",
+            class: "w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition font-medium" %>
+
+    <% end %>
+  </div>
+
+</div>

@@ -1,0 +1,53 @@
+<div class="min-h-screen flex flex-col items-center bg-gray-100 pt-10 px-4">
+
+  <div class="w-full max-w-2xl bg-white p-6 rounded shadow">
+
+    <h1 class="text-2xl font-semibold text-gray-800 mb-6 text-center">
+      Document Details
+    </h1>
+
+    <div class="space-y-3 text-gray-700">
+      <p><strong class="text-gray-900">Title:</strong> <%= @document.title %></p>
+      <p><strong class="text-gray-900">Type:</strong> <%= @document.document_type %></p>
+      <p><strong class="text-gray-900">Status:</strong> <%= @document.state.capitalize %></p>
+    </div>
+
+    <hr class="my-4 border-gray-300">
+
+    <h3 class="text-lg font-medium text-gray-800 mb-2">Actions</h3>
+    <div class="flex flex-wrap gap-2 mb-4">
+      <% if @document.draft? %>
+        <%= link_to "Edit", edit_document_path(@document),
+              class: "bg-yellow-500 text-white px-4 py-1 rounded hover:bg-yellow-600 transition" %>
+        <%= button_to "Submit", submit_document_path(@document), method: :put,
+              class: "bg-green-600 text-white px-4 py-1 rounded hover:bg-green-700 transition" %>
+      <% end %>
+
+      <% if @document.rejected? %>
+        <%= button_to "Revise", revise_document_path(@document), method: :put,
+              class: "bg-orange-500 text-white px-4 py-1 rounded hover:bg-orange-600 transition" %>
+      <% end %>
+    </div>
+
+    <div class="mb-6">
+      <%= link_to "Back to Documents", documents_path,
+            class: "text-blue-500 hover:underline text-sm" %>
+    </div>
+
+    <h2 class="text-xl font-semibold text-gray-800 mb-3">Review Feedback</h2>
+    <div class="space-y-3">
+      <% @document.approvals.each do |approval| %>
+        <% if approval.comments.present? %>
+          <div class="border border-gray-300 rounded p-4 bg-gray-50">
+            <p><strong>Reviewer:</strong> <%= approval.user.name %></p>
+            <p><strong>Status:</strong> <%= approval.status.humanize %></p>
+            <p><strong>Comments:</strong></p>
+            <p class="italic text-gray-700"><%= approval.comments %></p>
+          </div>
+        <% end %>
+      <% end %>
+    </div>
+
+  </div>
+
+</div>

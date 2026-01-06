@@ -1,0 +1,28 @@
+<h1>Approval Details</h1>
+
+<p>
+  <strong>Document:</strong>
+  <%= link_to @approval.document.title, document_path(@approval.document) %>
+</p>
+
+<p>
+  <strong>Submitter:</strong>
+  <%= @approval.document.user.name %>
+</p>
+
+<p>
+  <strong>Status:</strong>
+  <%= @approval.status.capitalize %>
+</p>
+
+<p>
+  <strong>Approver Role:</strong>
+  <%= @approval.approver_role %>
+</p>
+
+<p>
+  <strong>Reviewer Comments:</strong><br>
+  <%= simple_format(@approval.comments.presence || "No comments provided") %>
+</p>
+
+<%= link_to "Back to Approvals", approvals_path %>

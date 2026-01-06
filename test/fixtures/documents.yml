@@ -1,0 +1,13 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  document_type: MyString
+  submitter: one
+  state: MyString
+
+two:
+  title: MyString
+  document_type: MyString
+  submitter: two
+  state: MyString

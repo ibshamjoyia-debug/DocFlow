@@ -1,0 +1,35 @@
+<div class="w-full max-w-md mx-auto bg-white p-6 rounded shadow mt-6">
+
+  <%= form_with model: document, local: true do |f| %>
+
+    <% if document.errors.any? %>
+      <div class="mb-4">
+        <ul class="list-disc list-inside text-red-600 text-sm">
+          <% document.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="mb-4">
+      <%= f.label :title, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.text_field :title,
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-blue-200" %>
+    </div>
+
+    <div class="mb-4">
+      <%= f.label :document_type, class: "block text-sm font-medium text-gray-700 mb-1" %>
+      <%= f.text_field :document_type,
+            class: "w-full border border-gray-300 rounded px-3 py-2 text-sm focus:outline-none focus:ring focus:ring-blue-200" %>
+    </div>
+
+    <div>
+      <%= f.submit "Save",
+            class: "w-full bg-gray-800 text-white py-2 rounded hover:bg-gray-900 transition" %>
+    </div>
+
+  <% end %>
+
+</div>
+ 
